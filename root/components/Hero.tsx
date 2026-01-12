@@ -20,7 +20,7 @@ export default function Hero() {
                         </p>
                         <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                             <Link
-                                href="#products"
+                                href="/shop"
                                 className="inline-flex items-center justify-center px-8 py-4 text-sm font-bold text-white bg-zinc-900 rounded-full hover:bg-zinc-800 transition-colors uppercase tracking-wide"
                             >
                                 Se Produkter

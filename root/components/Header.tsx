@@ -8,14 +8,14 @@ export default function Header() {
                 <div className="flex justify-between items-center h-16">
                     {/* Logo */}
                     <div className="flex-shrink-0 flex items-center">
-                        <Link href="/" className="relative h-10 w-32 md:w-40 flex items-center">
-                            <h1 className="text-2xl font-bold text-zinc-900">Lageriet</h1>
+                        <Link href="/" className="relative h-10 flex items-center">
+                            <h1 className="text-3xl font-black text-zinc-900 uppercase tracking-tighter">Lageriet</h1>
                         </Link>
                     </div>
 
                     {/* Navigation */}
                     <nav className="hidden md:flex space-x-8">
-                        <Link href="/" className="text-sm font-medium text-zinc-900 hover:text-zinc-600 uppercase tracking-wide">
+                        <Link href="/shop" className="text-sm font-medium text-zinc-900 hover:text-zinc-600 uppercase tracking-wide">
                             Produkter
                         </Link>
                         <Link href="/" className="text-sm font-medium text-zinc-900 hover:text-zinc-600 uppercase tracking-wide">

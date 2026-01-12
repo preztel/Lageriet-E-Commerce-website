@@ -5,12 +5,13 @@ import Image from "next/image";
 
 interface ShopItemProps {
     name: string;
+    category: string;
     description: string;
     priceBTC: string;
     priceETH: string;
 }
 
-export default function ShopItem({ name, description, priceBTC, priceETH }: ShopItemProps) {
+export default function ShopItem({ name, category, description, priceBTC, priceETH }: ShopItemProps) {
     // Mock prices for visual cloning
     const originalPrice = 299;
     const currentPrice = 199;
@@ -40,7 +41,7 @@ export default function ShopItem({ name, description, priceBTC, priceETH }: Shop
                 <div className="mt-2 flex-1 flex flex-col">
                     <div className="text-center mb-4">
                         <p className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1">
-                            Kategori
+                            {category}
                         </p>
                         <h3 className="text-sm font-black text-zinc-900 uppercase tracking-tight mb-2 leading-tight">
                             {name}
