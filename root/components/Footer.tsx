@@ -5,7 +5,7 @@ export default function Footer() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
                     {/* Branding */}
                     <div>
-                        <h3 className="text-lg font-black uppercase tracking-tighter text-zinc-900 mb-4">VAPERIET</h3>
+                        <h3 className="text-lg font-black uppercase tracking-tighter text-zinc-900 mb-4">LAGERIET</h3>
                         <p className="text-sm text-zinc-500 max-w-xs mx-auto md:mx-0">
                             Norges ledende leverandør av premium damputstyr. Vi garanterer kvalitet og rask levering.
                         </p>
