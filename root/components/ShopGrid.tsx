@@ -57,7 +57,6 @@ const PRODUCTS = [
 ];
 
 const CATEGORIES = ["Alle", "Parfyme", "Konsentrat"];
-const BRANDS = ["Alle", "Tom Ford", "Chanel", "Dior", "Lageriet"];
 
 export default function ShopGrid() {
     const [selectedCategory, setSelectedCategory] = useState("Alle");
@@ -75,6 +74,18 @@ export default function ShopGrid() {
             return matchesCategory && matchesBrand && matchesSearch;
         });
     }, [selectedCategory, selectedBrand, searchQuery]);
+
+    // Dynamic Brands based on selected category (always include "Alle")
+    const availableBrands = useMemo(() => {
+        if (selectedCategory === "Alle") {
+            // Get all brands from all products
+            const allBrands = Array.from(new Set(PRODUCTS.map(p => p.brand)));
+            return ["Alle", ...allBrands];
+        }
+        // Get brands only from the selected category
+        const categoryBrands = Array.from(new Set(PRODUCTS.filter(p => p.category === selectedCategory).map(p => p.brand)));
+        return ["Alle", ...categoryBrands];
+    }, [selectedCategory]);
 
     // Active Filters Count
     const activeFiltersCount = (selectedCategory !== "Alle" ? 1 : 0) + (selectedBrand !== "Alle" ? 1 : 0);
@@ -104,10 +115,13 @@ export default function ShopGrid() {
                         {CATEGORIES.map((category) => (
                             <button
                                 key={category}
-                                onClick={() => setSelectedCategory(category)}
+                                onClick={() => {
+                                    setSelectedCategory(category);
+                                    setSelectedBrand("Alle"); // Reset brand when category changes
+                                }}
                                 className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 flex items-center justify-between group ${selectedCategory === category
-                                        ? "bg-zinc-900 text-white shadow-lg shadow-zinc-900/10"
-                                        : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900"
+                                    ? "bg-zinc-900 text-white shadow-lg shadow-zinc-900/10"
+                                    : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900"
                                     }`}
                             >
                                 <span>{category}</span>
@@ -119,19 +133,19 @@ export default function ShopGrid() {
                     </div>
                 </div>
 
-                {/* Brands (Conditional or Always visible) */}
+                {/* Brands (Dynamic) */}
                 <div>
                     <h3 className="text-xs font-bold text-zinc-400 uppercase tracking-widest mb-4">Merker</h3>
                     <div className="space-y-2">
-                        {BRANDS.map((brand) => (
+                        {availableBrands.map((brand) => (
                             <button
                                 key={brand}
                                 onClick={() => setSelectedBrand(brand)}
                                 className="w-full text-left flex items-center gap-3 px-2 py-1.5 rounded-md hover:bg-zinc-50 group transition-colors"
                             >
                                 <div className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${selectedBrand === brand
-                                        ? "bg-zinc-900 border-zinc-900"
-                                        : "border-zinc-300 group-hover:border-zinc-400 bg-white"
+                                    ? "bg-zinc-900 border-zinc-900"
+                                    : "border-zinc-300 group-hover:border-zinc-400 bg-white"
                                     }`}>
                                     {selectedBrand === brand && <Check size={10} className="text-white" />}
                                 </div>
@@ -144,16 +158,7 @@ export default function ShopGrid() {
                 </div>
 
                 {/* Status Card */}
-                <div className="p-5 bg-gradient-to-br from-zinc-50 to-white border border-zinc-100 rounded-2xl shadow-sm">
-                    <p className="text-xs text-zinc-500 font-medium mb-1">Status</p>
-                    <div className="flex items-center gap-2">
-                        <span className="relative flex h-2.5 w-2.5">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
-                        </span>
-                        <span className="text-sm font-bold text-zinc-900">Live & Sending</span>
-                    </div>
-                </div>
+
             </aside>
 
             {/* Mobile Filter Toggle */}
@@ -172,8 +177,8 @@ export default function ShopGrid() {
                     <button
                         onClick={() => setIsMobileFiltersOpen(!isMobileFiltersOpen)}
                         className={`flex items-center justify-center px-4 rounded-xl shadow-lg active:scale-95 transition-transform border ${isMobileFiltersOpen || activeFiltersCount > 0
-                                ? "bg-zinc-900 text-white border-zinc-900 shadow-zinc-900/20"
-                                : "bg-white text-zinc-900 border-zinc-200"
+                            ? "bg-zinc-900 text-white border-zinc-900 shadow-zinc-900/20"
+                            : "bg-white text-zinc-900 border-zinc-200"
                             }`}
                     >
                         <Filter size={18} />
@@ -197,10 +202,13 @@ export default function ShopGrid() {
                                 {CATEGORIES.map((category) => (
                                     <button
                                         key={category}
-                                        onClick={() => setSelectedCategory(category)}
+                                        onClick={() => {
+                                            setSelectedCategory(category);
+                                            setSelectedBrand("Alle");
+                                        }}
                                         className={`px-4 py-2 rounded-full text-xs font-bold transition-all border ${selectedCategory === category
-                                                ? "bg-zinc-900 text-white border-zinc-900 shadow-md"
-                                                : "bg-white text-zinc-600 border-zinc-200"
+                                            ? "bg-zinc-900 text-white border-zinc-900 shadow-md"
+                                            : "bg-white text-zinc-600 border-zinc-200"
                                             }`}
                                     >
                                         {category}
@@ -209,19 +217,19 @@ export default function ShopGrid() {
                             </div>
                         </div>
 
-                        {/* Mobile Brands */}
+                        {/* Mobile Brands (Dynamic) */}
                         <div>
                             <div className="flex justify-between items-center mb-3">
                                 <span className="text-xs font-bold text-zinc-400 uppercase">Merker</span>
                             </div>
                             <div className="flex flex-wrap gap-2">
-                                {BRANDS.map((brand) => (
+                                {availableBrands.map((brand) => (
                                     <button
                                         key={brand}
                                         onClick={() => setSelectedBrand(brand)}
                                         className={`px-4 py-2 rounded-full text-xs font-bold transition-all border ${selectedBrand === brand
-                                                ? "bg-zinc-900 text-white border-zinc-900 shadow-md"
-                                                : "bg-white text-zinc-600 border-zinc-200"
+                                            ? "bg-zinc-900 text-white border-zinc-900 shadow-md"
+                                            : "bg-white text-zinc-600 border-zinc-200"
                                             }`}
                                     >
                                         {brand}
@@ -251,7 +259,7 @@ export default function ShopGrid() {
                     {(selectedCategory !== "Alle" || selectedBrand !== "Alle") && (
                         <div className="flex gap-2">
                             {selectedCategory !== "Alle" && (
-                                <button onClick={() => setSelectedCategory("Alle")} className="flex items-center gap-1.5 px-3 py-1 bg-zinc-100 text-zinc-600 rounded-full text-xs font-bold hover:bg-zinc-200">
+                                <button onClick={() => { setSelectedCategory("Alle"); setSelectedBrand("Alle"); }} className="flex items-center gap-1.5 px-3 py-1 bg-zinc-100 text-zinc-600 rounded-full text-xs font-bold hover:bg-zinc-200">
                                     {selectedCategory} <X size={12} />
                                 </button>
                             )}
@@ -270,6 +278,7 @@ export default function ShopGrid() {
                             <ShopItem
                                 key={product.name}
                                 name={product.name}
+                                category={product.category}
                                 description={product.description}
                                 priceBTC={product.priceBTC}
                                 priceETH={product.priceETH}
